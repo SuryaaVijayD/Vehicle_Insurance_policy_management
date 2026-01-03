@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        *{
+            font-family: "Poppins", sans-serif;
+        }
+        .active {
+            background-color: #1f2937;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .img-line
+        {
+            overflow: hidden;
+            background-image: url("[[@{/images/register_homebg.jpg}]]");
+            background-position: center;
+            background-size: cover;
+            height:5px;
+            margin-top:15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .paymentModeDropdown {
+            position: absolute;
+            display: none;
+            background: white;
+            color:black;
+            border: 1px solid #ccc;
+            width: 200px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            border-radius:0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            right:50px;
+        }
+
+        .policyDurationDropdown {
+            position: absolute;
+            display: none;
+            background: white;
+            color:black;
+            border: 1px solid #ccc;
+            width: 200px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            border-radius:0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            top:170px;
+        }
+
+        .vehicleDropdown {
+            position: absolute;
+            display: none;
+            background: white;
+            color:black;
+            border: 1px solid #ccc;
+            width: 200px;
+            max-height: 130px;
+            overflow-y: auto;
+            z-index: 1000;
+            border-radius:0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+         .option
+        {
+        padding : 5px;
+        cursor : pointer;
+        border-bottom : 1px solid #ddd;
+        color:black;
+        }
+
+        .option:hover
+        {
+          background-color:#000;
+          color:white;
+          transition-duration:0.5s;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="flex">
+    <div class="fixed sidebar border-r-2 border-gray-100 shadow-xl h-screen bg-[#F7F7F7] w-[20vw] flex gap-4 flex-col p-4 justify-between z-10">
+        <div>
+            <div class="flex justify-between space-x-3 items-center">
+
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="34" height="34" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         class="mt-3 lucide lucide-circle-user-round-icon lucide-circle-user-round">
+                        <path d="M18 20a6 6 0 0 0-12 0"/>
+                        <circle cx="12" cy="10" r="4"/>
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    <h1 class="mt-4 font-bold text-xl" th:text="${name}"></h1>
+                </div>
+                <a href="/user/update-user" class="self-center mt-4">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="25" height="25" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round"
+                         class="cursor-pointer lucide-chevron-right-icon lucide-chevron-right">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </a>
+            </div>
+            <div id="sidebarIcons" class="mt-8 flex flex-col gap-4">
+                <div class="active flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         class="lucide lucide-chart-column-icon lucide-chart-column">
+                        <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
+                        <path d="M18 17V9"/>
+                        <path d="M13 17V5"/>
+                        <path d="M8 17v-3"/>
+                    </svg>
+                    <a class="text-md" data-target="dashboardComponent">Dashboard</a>
+                </div>
+                <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         class="lucide lucide-clipboard-list-icon lucide-clipboard-list">
+                        <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                        <path d="M12 11h4"/>
+                        <path d="M12 16h4"/>
+                        <path d="M8 11h.01"/>
+                        <path d="M8 16h.01"/>
+                    </svg>
+                    <a href="./policy" class="text-md" data-target="policyComponent">Policies</a>
+                </div>
+                <th:block th:if="${userRole == 'ADMIN'}"
+                          class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                    <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-hand-helping-icon lucide-hand-helping">
+                            <path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/>
+                            <path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+                            <path d="m2 13 6 6"/>
+                        </svg>
+                        <a href="./claimRequest" class="text-md" data-target="policyComponent">Requests</a>
+                    </div>
+                </th:block>
+
+
+                <th:block th:if="${userRole != 'ADMIN'}">
+                    <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-hand-helping-icon lucide-hand-helping">
+                            <path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/>
+                            <path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+                            <path d="m2 13 6 6"/>
+                        </svg>
+                        <a href="./claim" class="text-md" data-target="claimsComponent">Claims</a>
+                    </div>
+                    <div class=" flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-repeat2-icon lucide-repeat-2">
+                            <path d="m2 9 3-3 3 3"/>
+                            <path d="M13 18H7a2 2 0 0 1-2-2V6"/>
+                            <path d="m22 15-3 3-3-3"/>
+                            <path d="M11 6h6a2 2 0 0 1 2 2v10"/>
+                        </svg>
+                        <a href="./renewal" class="text-md" data-target="renewalComponent">Renewal</a>
+                    </div>
+                    <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-car-front-icon lucide-car-front">
+                            <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/>
+                            <path d="M7 14h.01"/>
+                            <path d="M17 14h.01"/>
+                            <rect width="18" height="8" x="3" y="10" rx="2"/>
+                            <path d="M5 18v2"/>
+                            <path d="M19 18v2"/>
+                        </svg>
+                        <a href="./vehicles" class="text-md" data-target="renewalComponent">Vehicles</a>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+        <div class="mb-10 hover:bg-gray-800 px-3 py-2 hover:text-white rounded-lg transition duration-300 ease-in-out">
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="text-md font-semibold flex gap-2 items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         class="hover:text-white lucide lucide-log-out-icon lucide-log-out text-black">
+                        <path d="m16 17 5-5-5-5"/>
+                        <path d="M21 12H9"/>
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    </svg>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="flex-1 ml-[20vw]">
+        <div id="dashboardComponent" class="content-section p-5">
+            <div class="px-3 py-4 mb-3">
+                <div class="flex gap-2 items-center">
+                    <p class="font-semibold text-xl my-3">Hello </p>
+                    <h1 class="font-bold text-2xl my-3" th:text="${name}">Hello</h1>
+                    <p class="font-base text-xs my-3" th:text="' (' + ${userRole} + ')'"></p>
+                </div>
+                <div class="flex space-x-4">
+                    <div class="bg-white border-[3px] w-full border-gray-100 shadow-xl h-[20vh] w-[20vw] rounded-lg flex flex-col justify-between p-3">
+                        <div><h1 id="policyCountDisplay">Policies (0)</h1></div>
+                        <div class="flex justify-between">
+                            <div><p>Coverage</p>
+                                <h1 id="policyCoverage" class="font-bold text-lg">$0</h1></div>
+                            <div class="bg-black h-10 p-2 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     class="text-white lucide lucide-arrow-up-right-icon lucide-arrow-up-right">
+                                    <path d="M7 7h10v10"/>
+                                    <path d="M7 17 17 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <th:block th:if="${userRole != 'ADMIN'}">
+                        <div class="bg-white border-[3px] w-full border-gray-100 shadow-xl h-[20vh] w-[20vw] rounded-lg flex flex-col justify-between p-3">
+                            <div><h1>Renewal (0)</h1></div>
+                            <div class="flex justify-between">
+                                <div><p>Coverage</p>
+                                    <h1 class="font-bold text-lg">$25</h1></div>
+                                <div class="bg-black h-10 p-2 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24"
+                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         class="text-white lucide lucide-arrow-up-right-icon lucide-arrow-up-right">
+                                        <path d="M7 7h10v10"/>
+                                        <path d="M7 17 17 7"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </th:block>
+                    <div class="bg-white border-[3px] w-full border-gray-100 shadow-xl h-[20vh] w-[20vw] rounded-lg flex flex-col justify-between p-3">
+                        <div><h1 id="claimCountDisplay">Claims (0)</h1></div>
+                        <div class="flex justify-between">
+                            <div><p>Coverage</p>
+                                <h1 id="claimCoverageDisplay" class="font-bold text-lg">$25</h1></div>
+                            <div class="bg-black h-10 p-2 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     class="text-white lucide lucide-arrow-up-right-icon lucide-arrow-up-right">
+                                    <path d="M7 7h10v10"/>
+                                    <path d="M7 17 17 7"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="img-line"></div>
+                <div class="flex">
+                    <h6 class="flex-[6] font-bold text-xl mt-10 ml-1">Premium Calculation</h6>
+                    <button id="calculateAndSend" class="hidden flex-[4] w-full bg-green-500 hover:bg-green-700 text-white font-bold mt-8 px-2 h-[40px] rounded focus:outline-none focus:shadow-outline">create Policy for this Premium Amount</button>
+                </div>
+                <div class="bg-white mt-2 border-[3px] border-gray-100 shadow-xl h-full w-full rounded-lg flex flex-col justify-between p-3">
+                    <form id="premiumCalculationForm" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <div>
+                            <div class="flex">
+                                <div class="w-full me-3">
+                                    <div class="mb-4">
+                                        <label for="policyDuration" class="block text-gray-700 text-sm font-bold mb-2">Policy
+                                            Duration:</label>
+                                        <div class="flex">
+                                            <input id="policyDuration" name="policyDuration" value="1"
+                                                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                   placeholder="Select Policy Duration" required readonly>
+                                            <div id="policyDurationDiv"
+                                                 class="flex-[3] ml-2 px-4 py-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600">
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="vehicleId" class="block text-gray-700 text-sm font-bold mb-2">Vehicle
+                                            Id:</label>
+                                        <div class="flex">
+                                            <input id="vehicleId" name="vehicleId"
+                                                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                   placeholder="Select Vehicle Id" required readonly>
+                                            <div id="vehicleIdDiv"
+                                                 class="flex-[3] ml-2 px-4 py-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600">
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full">
+                                    <div class="mb-4">
+                                        <label for="paymentMode" class="block text-gray-700 text-sm font-bold mb-2">Payment
+                                            Mode:</label>
+                                        <div class="flex">
+                                            <input id="paymentMode" name="paymentMode" value="Monthly"
+                                                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                                                   placeholder="Select payment mode" required readonly>
+                                            <div id="paymentModeDiv"
+                                                 class="flex-[3] ml-2 px-4 py-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600">
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="add-on" class="block text-gray-700 text-sm font-bold mb-2">Need Fire and theft Coverage?</label>
+                                        <div class="flex" id="add-on">
+                                            <label class="flex w-full me-2 items-center justify-between p-3 rounded-lg border cursor-pointer hover:bg-gray-200 transition peer-checked:bg-blue-500 peer-checked:text-white">
+                                                <input type="radio" name="addOn" value="Yes" checked>
+                                                <span class="text-gray-700 peer-checked:text-white">Yes</span>
+                                            </label>
+                                            <!-- NO Option -->
+                                            <label class="flex w-full items-center justify-between p-3 rounded-lg border cursor-pointer hover:bg-gray-200 transition peer-checked:bg-red-500 peer-checked:text-white">
+                                                <input type="radio" name="addOn" value="No">
+                                                <span class="text-gray-700">No</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--                             font-bold-->
+                            <div class="flex mt-3">
+                                <div class="flex-[7] bg-white border-[3px] border-gray-100 h-[12vh] w-full mr-2 rounded-lg flex items-center p-3">
+                                    <div id="totalPremiumAmount" class="flex-[5] text-sm border-r-4 me-2 py-6 px-3 text-gray-400">Total Amount will display here</div>
+                                    <div id="premiumAmount" class="flex-[5] justify-center text-sm px-5 ml-5 text-gray-400">Amount to pay will display here</div>
+                                </div>
+                                <div id="buttonDiv" class="grid flex-[3]">
+                                    <button type="submit" id="calculateButton" class="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Calculate Premium Amount</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="messageModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-button" id="messageModalCloseButton">&times;</span>
+        <h3 id="messageModalTitle" class="text-xl font-bold mb-4 text-gray-800"></h3>
+        <p id="messageModalBody" class="text-gray-700 mb-6"></p>
+        <div class="flex justify-center">
+            <button id="messageModalOkButton" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-2 rounded-lg shadow-md transition duration-300 ease-in-out">
+                OK
+            </button>
+        </div>
+    </div>
+</div>
+<script th:inline="javascript">
+    var currentUserRole = /*[[${userRole}]]*/ "def";
+
+    document.addEventListener('DOMContentLoaded', async function() {
+        const policyDurationDiv = document.getElementById("policyDurationDiv");
+        const vehicleIdDiv = document.getElementById("vehicleIdDiv");
+        const paymentModeDiv = document.getElementById("paymentModeDiv");
+        // Removed the initial 'const addOn' as it's re-queried later for its value
+        const calculatePremiumForm = document.getElementById("premiumCalculationForm");
+        const csrfParameterName = calculatePremiumForm.querySelector('input[type="hidden"][name*="_csrf"]').name;
+        const csrfToken = calculatePremiumForm.querySelector('input[type="hidden"][name*="_csrf"]').value;
+        const totalPremiumAmountElement = document.getElementById('totalPremiumAmount');
+        const premiumAmountElement = document.getElementById('premiumAmount');
+        const vehicleIdInput = document.getElementById("vehicleId");
+        const paymentModeInput = document.getElementById("paymentMode");
+        const policyDurationInput = document.getElementById("policyDuration");
+        const policyCountDisplay = document.getElementById("policyCountDisplay");
+        const policyCoverageDisplay = document.getElementById("policyCoverage");
+        const claimCountDisplay = document.getElementById("claimCountDisplay");
+        const claimCoverageDisplay = document.getElementById("claimCoverageDisplay");
+        const messageModal = document.getElementById("messageModal");
+        const messageModalTitle = document.getElementById("messageModalTitle");
+        const messageModalBody = document.getElementById("messageModalBody");
+        const messageModalCloseButton = document.getElementById("messageModalCloseButton");
+        const messageModalOkButton = document.getElementById("messageModalOkButton");
+        const calculateAndSendButton = document.getElementById("calculateAndSend");
+
+
+        function showMessageModal(title, message) {
+            messageModalTitle.textContent = title;
+            messageModalBody.textContent = message;
+            messageModal.classList.remove('hidden');
+            messageModal.style.display = 'flex';
+        }
+
+        function hideMessageModal() {
+            messageModal.classList.add('hidden');
+            messageModal.style.display = 'none';
+        }
+
+        messageModalCloseButton.addEventListener('click', hideMessageModal);
+        messageModalOkButton.addEventListener('click', hideMessageModal);
+        window.addEventListener('click', function(event) {
+            if (event.target === messageModal) {
+                hideMessageModal();
+            }
+        });
+
+        const vehicleDropdown = document.createElement("div");
+        const paymentModeDropdown = document.createElement("div");
+        const policyDurationDropdown = document.createElement("div");
+
+        vehicleDropdown.classList.add("vehicleDropdown");
+        paymentModeDropdown.classList.add("paymentModeDropdown");
+        policyDurationDropdown.classList.add("policyDurationDropdown");
+
+        vehicleIdDiv.appendChild(vehicleDropdown);
+        paymentModeDiv.appendChild(paymentModeDropdown);
+        policyDurationDiv.appendChild(policyDurationDropdown);
+
+        const paymentModes = ["Monthly", "Yearly"];
+        const policyDurations = [1, 2, 3, 4, 5];
+
+        paymentModes.forEach(paymentMode => {
+            const option = document.createElement("div");
+            option.classList.add("option");
+            option.textContent = paymentMode;
+            option.addEventListener("click", function(event) {
+                event.stopPropagation();
+                paymentModeInput.value = paymentMode;
+                paymentModeDropdown.style.display = "none";
+                console.log(paymentMode);
+            });
+            paymentModeDropdown.appendChild(option);
+        });
+
+        policyDurations.forEach(policyDuration => {
+            const option = document.createElement("div");
+            option.classList.add("option");
+            option.textContent = policyDuration;
+            option.addEventListener("click", function(event) {
+                event.stopPropagation();
+                policyDurationInput.value = policyDuration;
+                policyDurationDropdown.style.display = "none";
+                console.log(policyDuration);
+            });
+            policyDurationDropdown.appendChild(option);
+        });
+
+        function populateVehicleDropdown(vehicles) {
+            vehicleDropdown.innerHTML = "";
+            if (vehicles.length === 0) {
+                const noOptions = document.createElement("div");
+                noOptions.classList.add("option");
+                noOptions.textContent = "No vehicles found";
+                vehicleDropdown.appendChild(noOptions);
+                return;
+            }
+            vehicles.forEach((vehicle) => {
+                const option = document.createElement("div");
+                option.classList.add("option");
+                option.textContent = `${vehicle.vehicleId} - ${vehicle.registrationNumber}`;
+                option.addEventListener("click", function(event) {
+                    event.stopPropagation();
+                    vehicleIdInput.value = vehicle.vehicleId;
+                    vehicleDropdown.style.display = "none";
+                    console.log(vehicle.vehicleId);
+                });
+                vehicleDropdown.appendChild(option);
+            });
+        }
+
+        vehicleIdDiv.addEventListener("click", (event) => {
+            event.stopPropagation();
+            vehicleDropdown.style.display = "block";
+            paymentModeDropdown.style.display = "none";
+            policyDurationDropdown.style.display = "none";
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!vehicleIdDiv.contains(event.target) && !vehicleDropdown.contains(event.target)) {
+                vehicleDropdown.style.display = "none";
+            }
+        });
+
+        paymentModeDiv.addEventListener("click", (event) => {
+            event.stopPropagation();
+            paymentModeDropdown.style.display = "block";
+            policyDurationDropdown.style.display = "none";
+            vehicleDropdown.style.display = "none";
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!paymentModeDiv.contains(event.target) && !paymentModeDropdown.contains(event.target)) {
+                paymentModeDropdown.style.display = "none";
+            }
+        });
+
+        policyDurationDiv.addEventListener("click", (event) => {
+            event.stopPropagation();
+            policyDurationDropdown.style.display = "block";
+            vehicleDropdown.style.display = "none";
+            paymentModeDropdown.style.display = "none";
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!policyDurationDiv.contains(event.target) && !policyDurationDropdown.contains(event.target)) {
+                policyDurationDropdown.style.display = "none";
+            }
+        });
+
+        async function fetchVehicles() {
+            try {
+                const response = await fetch('http://localhost:8080/vehicles/get');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+                }
+                const vehicles = await response.json();
+                return vehicles;
+            } catch (error) {
+                console.error('Failed to fetch vehicles:', error);
+                showMessageModal("Error", "Could not load vehicles. Please try again or add a new vehicle.");
+                return [];
+            }
+        }
+
+        const allVehicles = await fetchVehicles();
+        vehicleIdDiv.addEventListener("click", function() {
+            populateVehicleDropdown(allVehicles);
+            vehicleDropdown.style.display = "block";
+        });
+
+        const calculateButton = document.getElementById("calculateButton");
+        // const recalculateButton = document.getElementById("RecalculateButton");
+        calculateButton.addEventListener("click", async function(event) {
+            event.preventDefault();
+            const policyDuration = policyDurationInput.value;
+            const vehicleId = vehicleIdInput.value;
+            const paymentMode = paymentModeInput.value;
+            const addOnValue = document.querySelector('input[name="addOn"]:checked').value; // Get the value directly
+
+            console.log(policyDuration + " " + vehicleId + " " + paymentMode + " " + addOnValue);
+            const premiumDetails = {
+                policyDuration: policyDuration,
+                vehicleId: vehicleId,
+                paymentMode: paymentMode,
+                addOn: addOnValue
+            };
+            await calculatePremium(premiumDetails);
+        });
+         calculateAndSendButton.addEventListener("click" , async function(){
+              const amount = parseFloat((totalPremiumAmountElement.innerHTML).substring(1));
+              const policyDuration = policyDurationInput.value;
+              const vehicleId = vehicleIdInput.value;
+              const policyFormAutoFill = {
+                  premiumAmount : amount ,
+                  policyDuration : policyDuration,
+                  vehicleId : vehicleId
+              }
+              try {
+                const response = await fetch("http://localhost:8080/premium/sendToPolicy", {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(policyFormAutoFill)
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorData.message || 'Unknown error'}`);
+                }
+                  const data = await response.json();
+                  console.log(data);
+                  localStorage.setItem("premiumData", JSON.stringify(data));
+                  window.location.href = "http://localhost:8080/policy";
+                } catch (error) {
+                console.error("Error calculating premium:", error);
+                showMessageModal("Error", `Could not calculate premium. ${error.message}`);
+                return -1;
+            }
+        });
+
+        async function calculatePremium(premiumDetails) {
+            try {
+                const response = await fetch("http://localhost:8080/premium/calculate", {
+                    method: 'POST',
+                    headers: {
+                        "Content-Type": "application/json",
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify(premiumDetails)
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorData.message || 'Unknown error'}`);
+                }
+                const premium = await response.json();
+
+                totalPremiumAmountElement.textContent = `₹${premium.toFixed(2)}`;
+                premiumAmountElement.removeAttribute("class");
+                totalPremiumAmountElement.removeAttribute("class");
+                totalPremiumAmountElement.setAttribute("class", "flex-[4] border-r-4 me-2 py-4 px-2 font-bold text-3xl");
+                premiumAmountElement.setAttribute("class", "flex-[6] flex py-4 ml-2 font-bold text-3xl");
+
+                if (currentUserRole !== "CUSTOMER") {
+                    calculateAndSendButton.classList.remove("hidden");
+                }
+
+                console.log(premiumDetails.paymentMode);
+                if (premiumDetails.paymentMode === "Monthly") {
+                    premiumAmountElement.innerHTML = `₹${Math.ceil(premium / (12 * (premiumDetails.policyDuration)))}<div class="text-sm font-normal text-gray-500 mt-3">/month</div>`;
+                } else if (premiumDetails.paymentMode === "Yearly") { // Use else if for clarity
+                    premiumAmountElement.innerHTML = `₹${Math.ceil(premium / (premiumDetails.policyDuration))}<div class="text-sm font-normal text-gray-800 mt-3">/year</div>`;
+                }
+                return premium;
+            } catch (error) {
+                console.error("Error calculating premium:", error);
+                showMessageModal("Error", `Could not calculate premium. ${error.message}`);
+                totalPremiumAmountElement.textContent = "Total Amount will display here";
+                premiumAmountElement.textContent = "Amount to pay will display here";
+                calculateAndSendButton.classList.add("hidden");
+                return -1;
+            }
+        }
+
+        async function fetchPolicyCount() {
+            try {
+                const response = await fetch('http://localhost:8080/policy/count');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+                }
+                const count = await response.json();
+                policyCountDisplay.textContent = `Policies (${count})`;
+            } catch (error) {
+                console.error('Failed to fetch policy count:', error);
+                policyCountDisplay.textContent = 'Policies (Error)';
+            }
+        }
+
+
+        async function fetchClaimCount() {
+            try {
+                const response = await fetch('http://localhost:8080/claim/count');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+                }
+                const count = await response.json();
+                claimCountDisplay.textContent = `Claims (${count})`;
+            } catch (error) {
+                console.error('Failed to fetch policy count:', error);
+                claimCountDisplay.textContent = 'Claims (Error)';
+            }
+        }
+
+
+        async function fetchPolicyCoverage() {
+            try {
+                const response = await fetch('http://localhost:8080/policy/coverage');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+                }
+                const coverage = await response.json();
+                policyCoverageDisplay.textContent = `$ ${coverage.toFixed(2)}`;
+            } catch (error) {
+                console.error('Failed to fetch policy coverage:', error);
+                policyCoverageDisplay.textContent = '$ 0.00';
+            }
+        }
+
+        async function fetchClaimCoverage() {
+            try {
+                const response = await fetch('http://localhost:8080/claim/coverage');
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+                }
+                const coverage = await response.json();
+                claimCoverageDisplay.textContent = `$ ${coverage.toFixed(2)}`;
+            } catch (error) {
+                console.error('Failed to fetch policy coverage:', error);
+                claimCoverageDisplay.textContent = '$ 0.00';
+            }
+        }
+
+
+        await fetchPolicyCount();
+        await fetchPolicyCoverage();
+        await fetchClaimCount();
+        await fetchClaimCoverage();
+
+    });
+</script>
+</body>
+</html>

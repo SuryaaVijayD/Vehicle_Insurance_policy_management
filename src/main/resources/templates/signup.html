@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            background-image: url("[[@{/images/register_homebg.jpg}]]");
+        }
+        .custom-container {
+            overflow: hidden;
+            background-image: url("[[@{/images/register_homebg.jpg}]]");
+            background-position: center;
+            background-size: cover;
+        }
+
+        .alert-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000; /* Ensure it's on top of other content */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem; /* Space between stacked alerts */
+            max-width: 300px; /* Limit width */
+        }
+        .alert {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #b91c1c;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+        .alert.fade-out {
+            opacity: 0;
+        }
+        .alert-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #b91c1c; /* Red-700 */
+        }
+    </style>
+</head>
+<body>
+<div class="flex h-screen w-screen bg-[#F7F7F7] justify-center items-center text-center custom-container">
+
+    <div id="alert-messages" class="alert-container">
+        <div th:each="error : ${errors}" class="alert" role="alert">
+            <button type="button" class="alert-close" aria-label="Close" onclick="closeAlert(this)">
+                &times;
+            </button>
+            <span th:text="${error}" class="text-sm"></span>
+        </div>
+    </div>
+
+    <div class="flex flex-col px-6 py-8">
+        <div class="flex flex-col w-[40vw] mt-4 px-6 bg-white py-4 rounded-lg shadow-lg px-10">
+            <h1 class="text-3xl font-bold">Create an account</h1>
+            <p class="my-4 font-semibold text-sm text-gray-800">Enter the Details</p>
+            <form th:action="@{/signup}" th:object="${user}" method="post" class="grid gap-5">
+                <div class="flex gap-x-5">
+                    <input type="text" id="name" name="name" th:field="*{name}" required
+                           class="bg-white shadow-md outline-none w-1/2 text-sm px-2 py-3 rounded-md"
+                           placeholder="Enter the fullname"/>
+                    <input type="email" id="email" name="email" th:field="*{email}" required
+                           class="bg-white shadow-md outline-none w-1/2 text-sm px-2 py-3 rounded-md"
+                           placeholder="Enter email"/>
+                </div>
+                <div class="flex gap-x-5">
+                    <input type="password" id="password" name="password" th:field="*{password}" required
+                           class="bg-white shadow-md outline-none w-1/2 text-sm px-2 py-3 rounded-md"
+                           placeholder="Enter the Password"/>
+                    <input type="text" id="contact" name="contact" th:field="*{contact}" required
+                           class="bg-white shadow-md outline-none w-1/2 text-sm px-2 py-3 rounded-md"
+                           placeholder="Enter contact number"/>
+                </div>
+                <input type="text" id="address" name="address" th:field="*{address}" required
+                       class="bg-white shadow-md outline-none w-full text-sm px-2 py-3 rounded-md"
+                       placeholder="Enter address"/>
+                <div class="flex gap-2">
+                    <input type="checkbox" id="remember-me"/>
+                    <label for="remember-me">I agree to the <span>Terms and Conditions</span></label>
+                </div>
+                <button type="submit" class="bg-[#07061f] text-white px-4 py-2 mb-3 rounded text-md mt-4 cursor-pointer">
+                    Create account
+                </button>
+            </form>
+
+            <div class="flex items-center">
+                <div class="flex-grow border-t border-gray-400"></div>
+                <span class="mx-2 text-gray-400">or</span>
+                <div class="flex-grow border-t border-gray-400"></div>
+            </div>
+
+            <p class="my-3">Already have an Account?
+                <a href="./signin.html" class="text-[#192d91] cursor-pointer">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.classList.add('fade-out');
+                alert.addEventListener('transitionend', () => alert.remove());
+            }, 4000);
+        });
+    });
+
+    function closeAlert(button) {
+        const alert = button.closest('.alert');
+        alert.classList.add('fade-out');
+        alert.addEventListener('transitionend', () => alert.remove());
+    }
+    /*]]>*/
+</script>
+
+</body>
+</html>
+
