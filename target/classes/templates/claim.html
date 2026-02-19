@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: "Poppins", sans-serif;
+        }
+        .active {
+            background-color: #1f2937;
+            color: white !important;
+            font-weight: bold;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="flex">
+    <div class="fixed sidebar border-r-2 border-gray-100 shadow-xl h-screen bg-[#F7F7F7] w-[20vw] flex gap-4 flex-col p-4 justify-between z-10">
+        <div>
+            <div class="flex justify-between space-x-3 items-center">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="34" height="34" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         class="mt-4 lucide lucide-circle-user-round-icon lucide-circle-user-round">
+                        <path d="M18 20a6 6 0 0 0-12 0"/>
+                        <circle cx="12" cy="10" r="4"/>
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    <h1 class="mt-4 font-bold text-xl" th:text="${name}"></h1>
+                </div>
+                <a href="/user/update-user" class="self-center mt-4">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="25" height="25" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round"
+                         class="cursor-pointer lucide-chevron-right-icon lucide-chevron-right">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </a>
+            </div>
+            <div id="sidebarIcons" class="mt-8 flex flex-col gap-4">
+                <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-column-icon lucide-chart-column"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <a href="./" class="text-md" data-target="dashboardComponent">Dashboard</a>
+                </div>
+                <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list-icon lucide-clipboard-list"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                    <a href="./policy" class="text-md" data-target="policyComponent">Policies</a>
+                </div>
+
+                <th:block th:if="${userRole != 'ADMIN'}">
+                    <div class="active flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand-helping-icon lucide-hand-helping"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg>
+                        <a class="text-md" data-target="claimsComponent">Claims</a>
+                    </div>
+                    <div class=" flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-repeat2-icon lucide-repeat-2"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg>
+                        <a href="./renewal" class="text-md" data-target="renewalComponent">Renewal</a>
+                    </div>
+                    <div class="flex gap-2 items-center text-gray-700 text-md py-3 px-3 hover:bg-gray-800 hover:text-white transition duration-300 ease-in-out rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car-front-icon lucide-car-front"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
+                        <a href="./vehicles" class="text-md" data-target="renewalComponent">Vehicles</a>
+                    </div>
+
+                </th:block>
+            </div>
+        </div>
+        <div class="mb-10 hover:bg-gray-800 px-3 py-2 hover:text-white rounded-lg transition duration-300 ease-in-out">
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" class="text-md font-semibold flex gap-2 items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24" height="24" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         class="hover:text-white lucide lucide-log-out-icon lucide-log-out text-black">
+                        <path d="m16 17 5-5-5-5"/>
+                        <path d="M21 12H9"/>
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    </svg>
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="flex-1 ml-[20vw] p-5">
+        <div id="dashboardComponent" class="content-section px-3 py-5">
+            <h1 class="font-bold text-2xl my-3">Your Policies</h1>
+        </div>
+        <div class="px-3 py-5">
+            <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+                <thead>
+                <tr class="bg-gray-100 border-b border-gray-200">
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Policy ID</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Policy Number</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Premium Amount</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Start Date</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">End Date</th>
+                    <th class="py-3 px-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th> </tr>
+                </thead>
+                <tbody>
+                <tr th:each="policy : ${policies}" class="hover:bg-gray-50 border-b border-gray-200">
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.id}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.policyNumber}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.policyStatus}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.premiumAmount}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.startDate}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800" th:text="${policy.endDate}"></td>
+                    <td class="py-3 px-4 text-sm text-gray-800">
+                        <th:block th:if="${policy.policyStatus.name() == 'PROCESSING'}">
+                            <span class="text-yellow-600 font-medium">Wait for Approval</span>
+                        </th:block>
+                        <th:block th:if="${policy.policyStatus.name() == 'CLAIM'}">
+                            <span class="text-green-600 font-medium">Claimed</span>
+                        </th:block>
+                        <th:block th:if="${policy.policyStatus.name() != 'PROCESSING' and policy.policyStatus.name() != 'CLAIM'}">
+                            <button th:data-policy-id="${policy.id}"
+                                    th:data-policy-number="${policy.policyNumber}"
+                                    th:data-policy-status="${policy.policyStatus}"
+                                    th:data-premium-amount="${policy.premiumAmount}"
+                                    th:data-start-date="${policy.startDate}"
+                                    th:data-end-date="${policy.endDate}"
+                                    onclick="openClaimModal(this)"
+                                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-xs">
+                                Request Claim
+                            </button>
+                        </th:block>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(policies)}">
+                    <td colspan="7" class="py-3 px-4 text-center text-gray-500">No policies found.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="claimModal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold">Request a Claim</h2>
+            <button onclick="closeClaimModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+        </div>
+        <form id="claimForm">
+            <input type="hidden" id="modalPolicyId" name="id"> <input type="hidden" id="modalPolicyNumber" name="policyNumber">
+            <input type="hidden" id="modalPolicyStatus" name="policyStatus">
+            <input type="hidden" id="modalPremiumAmount" name="premiumAmount">
+            <input type="hidden" id="modalStartDate" name="startDate">
+            <input type="hidden" id="modalEndDate" name="endDate">
+
+            <div class="mb-4">
+                <label for="claimReason" class="block text-gray-700 text-sm font-bold mb-2">Claim Message:</label>
+                <textarea id="claimReason" name="claimReason" rows="4"
+                          class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                          placeholder="Describe your claim reason..."></textarea>
+            </div>
+            <div class="flex justify-end">
+                <button type="button" onclick="submitClaim()"
+                        class="bg-black hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mr-2">
+                    Submit Claim
+                </button>
+                <button type="button" onclick="closeClaimModal()"
+                        class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const csrfToken = /*[[${_csrf.token}]]*/ '';
+    const csrfHeader = /*[[${_csrf.headerName}]]*/ '';
+
+    function openClaimModal(buttonElement) {
+        const policyId = buttonElement.getAttribute('data-policy-id');
+        const policyNumber = buttonElement.getAttribute('data-policy-number');
+        const policyStatus = buttonElement.getAttribute('data-policy-status');
+        const premiumAmount = buttonElement.getAttribute('data-premium-amount');
+        const startDate = buttonElement.getAttribute('data-start-date');
+        const endDate = buttonElement.getAttribute('data-end-date');
+
+        document.getElementById('modalPolicyId').value = policyId;
+        document.getElementById('modalPolicyNumber').value = policyNumber;
+        document.getElementById('modalPolicyStatus').value = policyStatus;
+        document.getElementById('modalPremiumAmount').value = premiumAmount;
+        document.getElementById('modalStartDate').value = startDate;
+        document.getElementById('modalEndDate').value = endDate;
+
+        document.getElementById('claimModal').classList.remove('hidden');
+    }
+
+    function closeClaimModal() {
+        document.getElementById('claimModal').classList.add('hidden');
+        document.getElementById('claimReason').value = '';
+    }
+
+    async function submitClaim() {
+        const policyId = document.getElementById('modalPolicyId').value;
+        const policyNumber = document.getElementById('modalPolicyNumber').value;
+        const policyStatus = document.getElementById('modalPolicyStatus').value;
+        const premiumAmount = document.getElementById('modalPremiumAmount').value;
+        const startDate = document.getElementById('modalStartDate').value;
+        const endDate = document.getElementById('modalEndDate').value;
+        const claimReason = document.getElementById('claimReason').value;
+
+        if (!claimReason.trim()) {
+            alert('Please enter a claim message.');
+            return;
+        }
+
+        const claimData = {
+            id: parseInt(policyId),
+            policyNumber: parseInt(policyNumber),
+            policyStatus: policyStatus,
+            premiumAmount: parseFloat(premiumAmount),
+            startDate: startDate,
+            endDate: endDate,
+            claimReason: claimReason
+        };
+
+
+        try {
+            const response = await fetch('/claim/submit-claim-request', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    [csrfHeader]: csrfToken
+                },
+                body: JSON.stringify(claimData)
+            });
+
+            if (response.ok) {
+                alert('Claim submitted successfully!');
+                closeClaimModal();
+                location.reload();
+            } else {
+                const errorText = await response.text();
+                alert('Failed to submit claim: ' + errorText);
+            }
+        } catch (error) {
+            console.error('Error submitting claim:', error);
+            alert('An error occurred while submitting the claim.');
+        }
+    }
+</script>
+</body>
+</html>
