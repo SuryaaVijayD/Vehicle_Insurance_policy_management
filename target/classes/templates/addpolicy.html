@@ -346,7 +346,7 @@
 
             async function getAllCustomers() {
                 try {
-                    const response = await fetch("http://localhost:8080/user/getAll");
+                    const response = await fetch("https://vehicle-insurance-policy-management.onrender.com/user/getAll");
                     if (!response.ok) {
                         throw new Error(`HTTP error! status: ${response.status}`);
                     }
@@ -362,7 +362,7 @@
 
             async function getAllVehicles(customerId) {
                 try {
-                    const response = await fetch("http://localhost:8080/vehicles/getAll", {
+                    const response = await fetch("https://vehicle-insurance-policy-management.onrender.com/vehicles/getAll", {
                         method: 'POST',
                         headers: {
                             "Content-Type": "application/json",
@@ -505,7 +505,7 @@
 
             async function fetchAndDisplayVehicles() {
                 try {
-                    const response = await fetch('http://localhost:8080/policy/get');
+                    const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/policy/get');
                     if (!response.ok) {
                         const errorText = await response.text();
                         throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -550,7 +550,7 @@
 
             calculateDiv.addEventListener("click",function(){
                 console.log("calculate button clicked");
-                window.location.href = "http://localhost:8080";
+                window.location.href = "https://vehicle-insurance-policy-management.onrender.com";
             });
 
 
@@ -603,7 +603,7 @@
                     endDate: policyEndDate
                 };
 
-                fetch('http://localhost:8080/policy/add', {
+                fetch('https://vehicle-insurance-policy-management.onrender.com/policy/add', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

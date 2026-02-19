@@ -565,7 +565,7 @@
 
         async function fetchVehicles() {
             try {
-                const response = await fetch('http://localhost:8080/vehicles/get');
+                const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/vehicles/get');
                 if (!response.ok) {
                     const errorText = await response.text();
                     throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -613,7 +613,7 @@
                   vehicleId : vehicleId
               }
               try {
-                const response = await fetch("http://localhost:8080/premium/sendToPolicy", {
+                const response = await fetch("https://vehicle-insurance-policy-management.onrender.com/premium/sendToPolicy", {
                     method: 'POST',
                     headers: {
                         "Content-Type": "application/json",
@@ -628,7 +628,7 @@
                   const data = await response.json();
                   console.log(data);
                   localStorage.setItem("premiumData", JSON.stringify(data));
-                  window.location.href = "http://localhost:8080/policy";
+                  window.location.href = "https://vehicle-insurance-policy-management.onrender.com/policy";
                 } catch (error) {
                 console.error("Error calculating premium:", error);
                 showMessageModal("Error", `Could not calculate premium. ${error.message}`);
@@ -638,7 +638,7 @@
 
         async function calculatePremium(premiumDetails) {
             try {
-                const response = await fetch("http://localhost:8080/premium/calculate", {
+                const response = await fetch("https://vehicle-insurance-policy-management.onrender.com/premium/calculate", {
                     method: 'POST',
                     headers: {
                         "Content-Type": "application/json",
@@ -681,7 +681,7 @@
 
         async function fetchPolicyCount() {
             try {
-                const response = await fetch('http://localhost:8080/policy/count');
+                const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/policy/count');
                 if (!response.ok) {
                     const errorText = await response.text();
                     throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -697,7 +697,7 @@
 
         async function fetchClaimCount() {
             try {
-                const response = await fetch('http://localhost:8080/claim/count');
+                const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/claim/count');
                 if (!response.ok) {
                     const errorText = await response.text();
                     throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -713,7 +713,7 @@
 
         async function fetchPolicyCoverage() {
             try {
-                const response = await fetch('http://localhost:8080/policy/coverage');
+                const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/policy/coverage');
                 if (!response.ok) {
                     const errorText = await response.text();
                     throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
@@ -728,7 +728,7 @@
 
         async function fetchClaimCoverage() {
             try {
-                const response = await fetch('http://localhost:8080/claim/coverage');
+                const response = await fetch('https://vehicle-insurance-policy-management.onrender.com/claim/coverage');
                 if (!response.ok) {
                     const errorText = await response.text();
                     throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);

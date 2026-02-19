@@ -242,7 +242,7 @@
       });
 
       function sendClaimAction(claimId, action, csrfToken, csrfHeader) {
-          fetch(`/claimRequest/${action}/${claimId}`, {
+          fetch(`https://vehicle-insurance-policy-management.onrender.com/claimRequest/${action}/${claimId}`, {
               method: 'POST',
               headers: {
                   'Content-Type': 'application/json',
@@ -271,7 +271,7 @@
       const foundRenewalRequestsContainer = document.getElementById('foundRenewalRequests');
 
       function fetchAndDisplayRenewalRequests() {
-          fetch('/get-renewal')
+          fetch('https://vehicle-insurance-policy-management.onrender.com/get-renewal')
               .then(response => {
                   if (!response.ok) {
                       throw new Error('Network response was not ok ' + response.statusText);
@@ -345,7 +345,7 @@
       }
 
       function sendRenewalAction(renewalId, action, csrfToken, csrfHeader) {
-          fetch(`/renewals/${action}/${renewalId}`, {
+          fetch(`https://vehicle-insurance-policy-management.onrender.com/renewals/${action}/${renewalId}`, {
               method: 'POST',
               headers: {
                   'Content-Type': 'application/json',
